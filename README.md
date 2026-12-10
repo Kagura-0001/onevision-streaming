@@ -115,6 +115,7 @@ The server listens on `127.0.0.1:8011` and accepts standard vLLM engine flags (`
 - [Codec client & WebSocket gateway](docs/codec.md)
 - [Prompt renderers](docs/renderers.md)
 - [Voice app (Pipecat + Qwen3-ASR / Qwen3-TTS)](apps/voice/README.md)
+- [Local app: one-command install and CLI for macOS (MPS) and Linux (CUDA/CPU)](apps/local/README.md)
 
 ## Tests
 

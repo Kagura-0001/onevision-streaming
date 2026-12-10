@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ov-local"
+version = "0.1.0"
+description = "One-command local install and CLI for LLaVA-OneVision-2.5 on macOS (MPS) and Linux (CUDA/CPU)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "torchvision",
+  "transformers>=5.7,<5.10",
+  "accelerate>=1.1",
+  "opencv-python-headless",
+  "pillow>=10",
+  "huggingface_hub",
+  # Installed from this repository: pip install ".[transformers]" apps/local
+  "ov-streaming[transformers]",
+]
+
+[project.optional-dependencies]
+# Portable codec-video-prep build (YunyaoYan/codec-video-prep#7);
+# install.sh --codec-wheel installs it from a file, folder or URL.
+codec = ["codec-video-prep>=0.3.0"]
+vllm = ["vllm==0.25.1; sys_platform == 'linux'"]
+serve = ["ov-streaming[serve]"]
+test = ["pytest>=8"]
+
+[project.scripts]
+ov-local = "ov_local.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ov_local"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

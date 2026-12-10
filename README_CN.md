@@ -105,6 +105,7 @@ ov-streaming serve lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct \
 - [Codec 客户端与 WebSocket 网关](docs/codec.md)
 - [提示词 Renderer 说明](docs/renderers.md)
 - [语音交互示例（Pipecat + Qwen3-ASR / Qwen3-TTS）](apps/voice/README.md)
+- [本地应用：macOS（MPS）和 Linux（CUDA/CPU）一键安装与命令行](apps/local/README_CN.md)
 
 ## 测试
 
