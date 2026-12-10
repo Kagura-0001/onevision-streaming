@@ -21,12 +21,12 @@ Issues = "https://github.com/Kagura-0001/onevision-streaming/issues"
 
 [project.optional-dependencies]
 codec = [
-  "codec-video-prep==0.3.0",
-  "numpy>=1.23,<2",
+  "codec-video-prep>=0.3.0",
+  "numpy>=1.23",
 ]
 codec-server = [
-  "codec-video-prep==0.3.0",
-  "numpy>=1.23,<2",
+  "codec-video-prep>=0.3.0",
+  "numpy>=1.23",
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
 ]

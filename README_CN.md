@@ -30,13 +30,13 @@ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/
 
 `vllm==0.25.1` 依赖 `numpy>=2`，在 `backend="vllm"` 下开启 `codec` 模式时，另建一个 Python 3.11 环境（安装 `codec-video-prep==0.3.0`、`numpy<2`、`pillow`、`httpx`），设置 `OV_STREAMING_CODEC_PYTHON=/path/to/py311/bin/python`（或传入 `codec_python` 参数）即可。
 
-**macOS、Linux aarch64 与 NumPy 2。** 上面的 0.3.0 安装包只支持 Linux x86_64，且要求 `numpy<2`。[YunyaoYan/codec-video-prep#7](https://github.com/YunyaoYan/codec-video-prep/pull/7) 提交了一个可移植版，提供：
+**macOS、Linux aarch64 与 NumPy 2。** 上面的 0.3.0 安装包只支持 Linux x86_64，且要求 `numpy<2`。[YunyaoYan/codec-video-prep](https://github.com/YunyaoYan/codec-video-prep)（[#7](https://github.com/YunyaoYan/codec-video-prep/pull/7)）已集成可移植构建，提供：
 
 - macOS（arm64、x86_64）和 Linux（x86_64、aarch64）的安装包，支持 CPython 3.10–3.13；
 - NumPy 2 支持；
 - 0.3.0 的原生接口，包括 `read_video_stream`。
 
-用这个版本时，codec 模式可以和 PyTorch 装在同一个环境里，不必设置 `OV_STREAMING_CODEC_PYTHON`。已在 Apple Silicon（MPS）上用 `transformers` 后端验证；codec worker 也在 Linux aarch64 和 x86_64 上跑过。尚未在 vLLM 环境中测试。正式安装包发布前，可以从该分支用 `scripts/build_macos_wheels.sh` 或 `scripts/build_linux_wheels.sh` 自行构建。
+用这个版本时，codec 模式可以和 PyTorch 装在同一个环境里，不必设置 `OV_STREAMING_CODEC_PYTHON`（运行时仍需 `PATH` 中有 `ffprobe`）。已在 Apple Silicon（MPS）上用 `transformers` 后端验证；codec worker 也在 Linux aarch64 和 x86_64 上跑过。尚未在 vLLM 环境中测试。正式安装包发布前，可从 `YunyaoYan/codec-video-prep` 主分支用 `scripts/build_macos_wheels.sh` 或 `scripts/build_linux_wheels.sh` 自行构建。
 
 ## 快速开始
 

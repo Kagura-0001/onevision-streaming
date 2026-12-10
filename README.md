@@ -30,13 +30,13 @@ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/
 
 Because `vllm==0.25.1` requires `numpy>=2`, using `codec` with `backend="vllm"` delegates decoding to a separate Python 3.11 environment containing `codec-video-prep==0.3.0`, `numpy<2`, `pillow`, and `httpx`. Point `OV_STREAMING_CODEC_PYTHON=/path/to/py311/bin/python` (or pass `codec_python=...`) at that interpreter.
 
-**macOS, Linux aarch64 and NumPy 2.** The 0.3.0 wheels above cover only Linux x86_64 with `numpy<2`. A portable build proposed in [YunyaoYan/codec-video-prep#7](https://github.com/YunyaoYan/codec-video-prep/pull/7) adds:
+**macOS, Linux aarch64 and NumPy 2.** The 0.3.0 wheels above cover only Linux x86_64 with `numpy<2`. The portable build in [YunyaoYan/codec-video-prep](https://github.com/YunyaoYan/codec-video-prep) ([#7](https://github.com/YunyaoYan/codec-video-prep/pull/7)) adds:
 
 - wheels for macOS (arm64, x86_64) and Linux (x86_64, aarch64) on CPython 3.10–3.13;
 - support for NumPy 2;
 - the 0.3.0 native API, including `read_video_stream`.
 
-With that build, codec mode runs in the same environment as PyTorch, so `OV_STREAMING_CODEC_PYTHON` can stay unset. This was checked with the `transformers` backend on Apple Silicon (MPS), and the codec worker was also run on Linux aarch64 and x86_64. It has not been tested in a vLLM environment yet. Until wheels are published, build them from that branch with `scripts/build_macos_wheels.sh` or `scripts/build_linux_wheels.sh`.
+With that build, codec mode runs in the same environment as PyTorch, so `OV_STREAMING_CODEC_PYTHON` can stay unset (`ffprobe` is still required on `PATH`). This was checked with the `transformers` backend on Apple Silicon (MPS), and the codec worker was also run on Linux aarch64 and x86_64. It has not been tested in a vLLM environment yet. Until prebuilt wheels are published, build them from `YunyaoYan/codec-video-prep` with `scripts/build_macos_wheels.sh` or `scripts/build_linux_wheels.sh`.
 
 ## Quickstart
 
